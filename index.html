@@ -16,7 +16,7 @@ button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(
 .k{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-top:10px}
 .g{display:flex;align-items:center;gap:10px}.o{flex:1;min-width:0}.nm{font-weight:650}.zo{color:var(--mut);font-size:15px}
 .b{width:52px;height:52px;font-size:26px;line-height:1;padding:0;flex:none}.plus{background:var(--ac);color:var(--on);border-color:var(--ac)}
-.kr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kr i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ac)}.kr i.x{background:var(--ac)}.kr i.y{background:var(--am);border-color:var(--am)}
+.kr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kr i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ac)}.kr i.x{background:var(--ac)}.kr i.y{background:var(--am);border-color:var(--am)}.kr i.p{background:linear-gradient(90deg,var(--ac) 50%,transparent 50%)}.kr i.y.p{background:linear-gradient(90deg,var(--am) 50%,transparent 50%)}.pol{margin-top:10px}
 details{margin-top:8px;font-size:15px}summary{color:var(--mut);padding:6px 0;cursor:pointer}details ul{margin:4px 0 0;padding-left:20px}
 h2{font-size:16px;margin:20px 0 8px}.s{display:grid;grid-template-columns:1fr 1fr;gap:8px}.s button{text-align:left}.s small{display:block;color:var(--mut)}
 .j{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.j button{padding:8px 4px;font-size:15px}table{width:100%;border-collapse:collapse}td{padding:6px 0;border-top:1px solid var(--ln)}td:last-child{text-align:right}[hidden]{display:none!important}
@@ -34,7 +34,7 @@ h2{font-size:16px;margin:20px 0 8px}.s{display:grid;grid-template-columns:1fr 1f
 </main><script>
 const G=[
  {id:'kasza',kc:80,n:'Kasza, płatki, chleb, ziemniaki',a:7,f:5,p:['2–3 łyżki suchych płatków','1/3–1/2 szklanki ugotowanej kaszy','1/3 szklanki ugotowanego ryżu','1 kromka żytniego','1 mały ziemniak']},
- {id:'bialko',kc:175,n:'Białko',a:3,f:2,p:['mięso jak dłoń bez palców (100 g gotowego)','120–150 g gotowej chudej ryby','2 jajka','4–6 plastrów gotowanego indyka lub schabu','120–150 g tofu','100–125 g półtłustego twarogu (tłusty: dodaj też 1 tłuszcz)']},
+ {id:'bialko',pol:'+ ½ (np. 1 jajko)',kc:175,n:'Białko',a:3,f:2,p:['mięso jak dłoń bez palców (100 g gotowego)','120–150 g gotowej chudej ryby','2 jajka','4–6 plastrów gotowanego indyka lub schabu','120–150 g tofu','100–125 g półtłustego twarogu (tłusty: dodaj też 1 tłuszcz)']},
  {id:'tluszcz',kc:45,n:'Tłuszcze',a:6,f:7,p:['1 łyżeczka oliwy lub masła','2 płaskie łyżeczki masła orzechowego','6–8 migdałów','1 łyżka hummusu','1 płaska łyżka pestek, siemienia lub sezamu']},
  {id:'owoce',kc:60,n:'Owoce',a:3,f:2,p:['1 małe jabłko lub gruszka','2 małe mandarynki']},
  {id:'warzywa',kc:25,n:'Warzywa',a:4,f:4,w:1,p:['ok. 1 szklanka, można więcej']},
@@ -57,10 +57,11 @@ function zapisz(){doHistorii(st);try{localStorage.setItem(K,JSON.stringify(st))}
 function nowaDoba(){if(st.dzien!==dzis()){st=pusty();hist=[];zapisz()}}
 function zmien(fn){nowaDoba();const p=JSON.stringify(st);fn();if(JSON.stringify(st)!==p){hist.push(p);zapisz()}rysuj()}
 const dodaj=(id,x)=>{st.z[id]=Math.max(0,(st.z[id]||0)+x)};
-function opis(g,z,c){const r=c-z;if(g.w&&r<=0)return 'Zjedzone '+z+' • możesz więcej';return r>0?'Zostało '+r+' z '+c:r===0?'Wszystko na dziś':'Zjedzone '+z+', o '+(-r)+' więcej'}
+const L=x=>x%1?(Math.floor(x)||'')+'½':''+x;
+function opis(g,z,c){const r=c-z;if(g.w&&r<=0)return 'Zjedzone '+z+' • możesz więcej';return r>0?'Zostało '+L(r)+' z '+c:r===0?'Wszystko na dziś':'Zjedzone '+L(z)+', o '+L(-r)+' więcej'}
 G.forEach(g=>{const d=document.createElement('section');d.className='k';
- d.innerHTML='<div class="g"><button class="b" aria-label="Odejmij: '+g.n+'">−</button><div class="o"><div class="nm">'+g.n+'</div><div class="zo" aria-live="polite"></div></div><button class="b plus" aria-label="Dodaj: '+g.n+'">+</button></div><div class="kr" aria-hidden="true"></div><details><summary>Ile to 1 porcja?</summary><ul>'+g.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';
- const b=d.querySelectorAll('.b');b[0].onclick=()=>zmien(()=>dodaj(g.id,-1));b[1].onclick=()=>zmien(()=>dodaj(g.id,1));g.el=d;g.m=b[0];$('l').append(d)});
+ d.innerHTML='<div class="g"><button class="b" aria-label="Odejmij: '+g.n+'">−</button><div class="o"><div class="nm">'+g.n+'</div><div class="zo" aria-live="polite"></div></div><button class="b plus" aria-label="Dodaj: '+g.n+'">+</button></div><div class="kr" aria-hidden="true"></div>'+(g.pol?'<button class="pol">'+g.pol+'</button>':'')+'<details><summary>Ile to 1 porcja?</summary><ul>'+g.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>';
+ const b=d.querySelectorAll('.b');b[0].onclick=()=>zmien(()=>dodaj(g.id,(st.z[g.id]||0)%1?-.5:-1));if(g.pol)d.querySelector('.pol').onclick=()=>zmien(()=>dodaj(g.id,.5));b[1].onclick=()=>zmien(()=>dodaj(g.id,1));g.el=d;g.m=b[0];$('l').append(d)});
 S.forEach(([n,o,fn])=>{const b=document.createElement('button');b.innerHTML=n+'<small>'+o+'</small>';b.onclick=()=>zmien(()=>fn().forEach(i=>dodaj(i,1)));$('s').append(b)});
 J.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>zmien(()=>{st.j=st.j===i?null:i});$('j').append(b)});
 $('f').onclick=()=>zmien(()=>{st.fasola=!st.fasola});
@@ -72,7 +73,7 @@ function rysuj(){$('data').textContent=new Date(Date.now()-3*36e5).toLocaleDateS
  const k=kcal(st);$('kc').textContent=k?'Dziś do tej pory: '+ok(k):'Jeszcze nic nie zaznaczone';
  $('h').innerHTML=[...Array(7)].map((_,i)=>{const x=his[dzis(i)];return '<tr><td>'+dzien(i).toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'})+'</td><td>'+(x?[x.k?ok(x.k):'',x.j!=null?J[x.j].toLowerCase():''].filter(Boolean).join(' • '):'–')+'</td></tr>'}).join('');
  G.forEach(g=>{const z=st.z[g.id]||0,c=st.fasola?g.f:g.a;g.el.hidden=!c&&!z;g.el.querySelector('.zo').textContent=opis(g,z,c);g.m.disabled=!z;
-  g.el.querySelector('.kr').innerHTML=Array.from({length:Math.max(c,z)},(_,i)=>'<i class="'+(i>=z?'':i>=c&&!g.w?'y':'x')+'"></i>').join('')})}
+  g.el.querySelector('.kr').innerHTML=Array.from({length:Math.ceil(Math.max(c,z))},(_,i)=>'<i class="'+(i>=z?'':(i>=c&&!g.w?'y':'x')+(z-i<1?' p':''))+'"></i>').join('')})}
 const odswiez=()=>{nowaDoba();rysuj()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)odswiez()});setInterval(odswiez,60000);rysuj();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');

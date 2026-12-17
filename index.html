@@ -33,15 +33,15 @@ h2{font-size:16px;margin:20px 0 8px}.s{display:grid;grid-template-columns:1fr 1f
 <p>To orientacja, nie norma do wyrobienia. Kiedy brzuch mówi „dość”, to dość.</p>
 </main><script>
 const G=[
- {id:'kasza',kc:80,n:'Kasza, płatki, chleb, ziemniaki',a:7,f:5,p:['2–3 łyżki suchych płatków','1/3–1/2 szklanki ugotowanej kaszy','1/3 szklanki ugotowanego ryżu','1 kromka żytniego','1 mały ziemniak']},
+ {id:'kasza',kc:80,n:'Węgle (kasza, płatki, chleb, ziemniaki)',a:7,f:5,p:['2–3 łyżki suchych płatków','1/3–1/2 szklanki ugotowanej kaszy','1/3 szklanki ugotowanego ryżu','1 kromka żytniego','1 mały ziemniak']},
  {id:'bialko',pol:'+ ½ (np. 1 jajko)',kc:175,n:'Białko',a:3,f:2,p:['mięso jak dłoń bez palców (100 g gotowego)','120–150 g gotowej chudej ryby','2 jajka','4–6 plastrów gotowanego indyka lub schabu','120–150 g tofu','100–125 g półtłustego twarogu (tłusty: dodaj też 1 tłuszcz)']},
  {id:'tluszcz',kc:45,n:'Tłuszcze',a:6,f:7,p:['1 łyżeczka oliwy lub masła','2 płaskie łyżeczki masła orzechowego','6–8 migdałów','1 łyżka hummusu','1 płaska łyżka pestek, siemienia lub sezamu']},
  {id:'owoce',kc:60,n:'Owoce',a:3,f:2,p:['1 małe jabłko lub gruszka','2 małe mandarynki']},
  {id:'warzywa',kc:25,n:'Warzywa',a:4,f:4,w:1,p:['ok. 1 szklanka, można więcej']},
  {id:'fasola',kc:270,n:'Fasola lub soczewica',a:0,f:1,p:['1 szklanka ugotowanej']}];
 const J=['Chodziłam głodna','W sam raz','Za dużo'];
-const S=[['2 kostki czekolady','1 tłuszcz',()=>['tluszcz']],['Mały pierniczek','1 kasza',()=>['kasza']],['Kawałek ciasta','1 kasza i 1 tłuszcz',()=>['kasza','tluszcz']],
- ['Szklanka kefiru','pierwsza: 1 kasza, druga: 1 białko',()=>{st.kefir++;return[st.kefir%2?'kasza':'bialko']}]];
+const S=[['2 kostki czekolady','tłuszcz',()=>['tluszcz']],['Mały pierniczek','węgle',()=>['kasza']],['Kawałek ciasta','węgle + tłuszcz',()=>['kasza','tluszcz']],
+ ['Szklanka kefiru','pierwsza: węgle, druga: białko',()=>{st.kefir++;return[st.kefir%2?'kasza':'bialko']}]];
 const K='porcje-v1',H='porcje-historia',$=i=>document.getElementById(i);
 // Doba zmienia się o 3:00, żeby późna kolacja liczyła się do tego samego dnia.
 const dzien=(i=0)=>{const d=new Date(Date.now()-3*36e5);return new Date(d.getFullYear(),d.getMonth(),d.getDate()-i)};
